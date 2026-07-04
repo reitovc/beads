@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ffffff">
+<title>アイロンビーズ エディタ</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23E60012'/><circle cx='50' cy='50' r='15' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-dot" id="brandDot" aria-hidden="true"></span>
+    <h1>アイロンビーズ エディタ</h1>
+    <span id="sizeLabel" class="size-label">29×29</span>
+  </div>
+  <div class="header-actions">
+    <button id="newBtn" class="btn ghost" aria-label="新しいボードを作る">＋ 新規</button>
+    <button id="galleryBtn" class="btn ghost" aria-label="ギャラリーを開く">ギャラリー</button>
+    <button id="themeBtn" class="icon-btn" aria-label="ダークモード切替">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-5.4-5.4c0-1.81.89-3.42 2.26-4.4A9.3 9.3 0 0 0 12 3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5h.01L13 4.5h-2L11.99 2H12zm0 20h.01L13 19.5h-2l.99 2.5H12zM2 12l2.5-1v2L2 12zm20 0-2.5 1v-2l2.5 1zM4.9 4.9l2.47 1.06-1.41 1.41L4.9 4.9zm14.2 14.2-2.47-1.06 1.41-1.41 1.06 2.47zM4.9 19.1l1.06-2.47 1.41 1.41L4.9 19.1zM19.1 4.9l-1.06 2.47-1.41-1.41L19.1 4.9z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <nav id="toolbar" aria-label="ツールバー">
+    <button id="penBtn" class="tool-btn" aria-pressed="true" aria-label="ペン（P）" title="ペン（P）">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+    </button>
+    <button id="eraserBtn" class="tool-btn" aria-pressed="false" aria-label="消しゴム（E）" title="消しゴム（E）">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M15.14 3c-.51 0-1.02.2-1.41.59L2.59 14.73a2 2 0 0 0 0 2.83L5.03 20h7.66l8.72-8.72a2 2 0 0 0 0-2.83l-4.85-4.86A1.99 1.99 0 0 0 15.14 3zM7 18l-3-3 6.5-6.5 3.75 3.75L9.5 18H7z"/></svg>
+    </button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <button id="undoBtn" class="tool-btn" aria-label="元に戻す（Ctrl+Z）" title="元に戻す（Ctrl+Z）" disabled>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62A8.9 8.9 0 0 1 12.5 10.5c3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg>
+    </button>
+    <button id="redoBtn" class="tool-btn" aria-label="やり直す（Ctrl+Shift+Z）" title="やり直す（Ctrl+Shift+Z）" disabled>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M18.4 10.6A8.98 8.98 0 0 0 11.5 8c-4.65 0-8.58 3.03-9.96 7.22l2.36.78a7.9 7.9 0 0 1 7.6-5.5c1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z"/></svg>
+    </button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <button id="gridBtn" class="tool-btn" aria-pressed="true" aria-label="グリッド表示切替（G）" title="グリッド表示切替（G）">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
+    </button>
+    <button id="clearBtn" class="tool-btn danger" aria-label="全部消す" title="全部消す">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+    </button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <div id="curColorMini" title="いまの色" aria-label="いまの色"></div>
+  </nav>
+
+  <div id="boardWrap">
+    <div id="boardInner">
+      <canvas id="board" aria-label="ドット絵キャンバス"></canvas>
+    </div>
+  </div>
+
+  <aside id="palettePanel" aria-label="カラーパレット">
+    <div class="cur-color">
+      <span id="curSwatch" aria-hidden="true"></span>
+      <span id="curName">あか</span>
+    </div>
+    <div class="pal-carousel">
+      <button id="palPrev" class="pal-arrow" aria-label="前のパレットページ">‹</button>
+      <div class="pal-viewport" id="palViewport">
+        <div class="pal-track" id="palTrack"></div>
+      </div>
+      <button id="palNext" class="pal-arrow" aria-label="次のパレットページ">›</button>
+    </div>
+    <div class="pal-dots" id="palDots"></div>
+    <div class="custom-head">
+      <span class="custom-title">カスタムカラー</span>
+      <span class="custom-count" id="customCount">0/8</span>
+    </div>
+    <div id="customRow" class="custom-row"></div>
+    <input type="color" id="colorPicker" class="visually-hidden" value="#FF8800" aria-label="カスタムカラーを選ぶ">
+  </aside>
+</main>
+
+<footer>
+  <div class="zoom-group" role="group" aria-label="ズーム">
+    <button id="zoomOut" class="btn zoom-btn" aria-label="縮小">−</button>
+    <span id="zoomLabel" class="zoom-label">100%</span>
+    <button id="zoomIn" class="btn zoom-btn" aria-label="拡大">＋</button>
+    <button id="zoomReset" class="btn" aria-label="ズームをリセット">リセット</button>
+  </div>
+  <div class="footer-actions">
+    <button id="pngBtn" class="btn" aria-label="PNG画像として保存">画像を保存</button>
+    <button id="jsonBtn" class="btn" aria-label="設定ファイル（JSON）として保存">設定を保存</button>
+    <button id="importBtn" class="btn" aria-label="設定ファイル（JSON）を読み込む">設定を読み込み</button>
+    <button id="saveBtn" class="btn primary" aria-label="ギャラリーに保存（Ctrl+S）">保存</button>
+  </div>
+</footer>
+
+<input type="file" id="fileInput" accept=".json,application/json" class="visually-hidden" tabindex="-1">
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="dropHint" aria-hidden="true"><div>設定ファイル（JSON）をここにドロップ</div></div>
+
+<!-- 新規ボード -->
+<div class="backdrop" id="newModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newTitle">
+    <div class="modal-head">
+      <h2 id="newTitle">新しいボード</h2>
+      <button class="modal-close" data-close aria-label="閉じる">×</button>
+    </div>
+    <div class="preset-grid">
+      <button class="preset" data-w="15" data-h="15"><b>小</b><span>15×15</span></button>
+      <button class="preset" data-w="29" data-h="29"><b>中</b><span>29×29</span></button>
+      <button class="preset" data-w="39" data-h="39"><b>大</b><span>39×39</span></button>
+      <button class="preset" data-w="57" data-h="57"><b>特大</b><span>57×57</span></button>
+    </div>
+    <div class="free-size">
+      <label>はば <input type="number" id="freeW" min="1" max="100" value="29" inputmode="numeric"></label>
+      <span class="free-x">×</span>
+      <label>たかさ <input type="number" id="freeH" min="1" max="100" value="29" inputmode="numeric"></label>
+      <button id="freeCreate" class="btn primary">作成</button>
+    </div>
+    <p class="note">※ サイズを変えると、いまの絵は消えます（最大100×100）</p>
+  </div>
+</div>
+
+<!-- PNG書き出し -->
+<div class="backdrop" id="pngModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pngTitle">
+    <div class="modal-head">
+      <h2 id="pngTitle">画像を保存</h2>
+      <button class="modal-close" data-close aria-label="閉じる">×</button>
+    </div>
+    <label class="check"><input type="checkbox" id="pngGrid"> グリッド線を入れる</label>
+    <div class="radio-group">
+      <span class="radio-label">背景：</span>
+      <label><input type="radio" name="pngBg" value="white" checked> 白</label>
+      <label><input type="radio" name="pngBg" value="transparent"> 透過</label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" data-close>キャンセル</button>
+      <button id="pngExec" class="btn primary">保存する</button>
+    </div>
+  </div>
+</div>
+
+<!-- ギャラリー保存 -->
+<div class="backdrop" id="saveModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+    <div class="modal-head">
+      <h2 id="saveTitle">ギャラリーに保存</h2>
+      <button class="modal-close" data-close aria-label="閉じる">×</button>
+    </div>
+    <label class="field-label" for="saveName">作品名</label>
+    <input type="text" id="saveName" maxlength="40" placeholder="作品名を入れてね">
+    <div class="modal-actions">
+      <button class="btn" data-close>キャンセル</button>
+      <button id="saveExec" class="btn primary">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ギャラリー -->
+<div class="backdrop" id="galleryModal">
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="galTitle">
+    <div class="modal-head">
+      <h2 id="galTitle">ギャラリー</h2>
+      <button class="modal-close" data-close aria-label="閉じる">×</button>
+    </div>
+    <div id="galleryList" class="gallery-list"></div>
+    <p id="galleryEmpty" class="note center">まだ作品がありません。「保存」で作品をとっておけます。</p>
+  </div>
+</div>
+
+<!-- 確認ダイアログ -->
+<div class="backdrop" id="confirmModal">
+  <div class="modal modal-small" role="alertdialog" aria-modal="true" aria-describedby="confirmMsg">
+    <p id="confirmMsg" class="confirm-msg"></p>
+    <div class="modal-actions">
+      <button id="confirmCancel" class="btn">キャンセル</button>
+      <button id="confirmOk" class="btn primary">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
