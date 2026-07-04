@@ -3,6 +3,9 @@
 アイロンビーズ（パーラービーズ）の感覚でドット絵を作れる、子ども向けのWebアプリです。
 サーバー不要の静的サイトなので、GitHub Pages にそのまま置くだけで動きます。
 
+ → <a href="https://reitovc.github.io/beads" target="_blank" rel="noopener noreferrer">https://reitovc.github.io/beads/</a>
+
+
 ## デモの動かし方
 
 ローカルで試す場合：
